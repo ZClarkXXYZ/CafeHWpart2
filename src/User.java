@@ -12,13 +12,10 @@ public class User {
         else if (type.equals("Rock")) {
             playlist = new RockPlaylist(name);
         }
-        else if (type.equals("Jazz")) {
+        else  {
             playlist = new JazzPlaylist(name);
         }
-        else {
-            playlist = new Playlist(name);
-        }
-        playlists.add(playlist);
+        this.playlists.add(playlist);
     }
 
     public void deletePlaylist(Playlist playlist) {
@@ -40,20 +37,9 @@ public class User {
         }
     }
 
-
-    //I don't know if I want these or not
-
-    // Another extra function I added so I might use later
     public Playlist getPlaylistFromIndex(int i) {
-        try {
-            return (playlists.get(i));
-        }
-        catch(Exception e){
-            //return default empty playlist if out of range or is empty
-            return(new Playlist());
-        }
+        return(playlists.get(i));
     }
-
 
 
 }
